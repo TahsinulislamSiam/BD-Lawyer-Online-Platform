@@ -153,6 +153,23 @@ export async function downloadReceipt(booking) {
   doc.setTextColor(15, 122, 95);
   doc.text('ADVANCE RECEIVED', M + 75, y + 21, { align: 'center' });
 
+  y += 56;
+
+  sectionTitle('What to bring');
+  [
+    'Original National ID card',
+    'This receipt, or the reference code above',
+    'Any relevant papers: notices, agreements or correspondence',
+  ].forEach((item) => {
+    doc.setFillColor(...gold);
+    doc.circle(M + 3, y - 3, 2, 'F');
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(9.5);
+    setColor(ink);
+    doc.text(item, M + 14, y);
+    y += 18;
+  });
+
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   setColor(muted);

@@ -1,8 +1,9 @@
 import { useLoaderData } from 'react-router';
 import Lawyers from '../Lawyers/Lawyers';
+import { useLawyerPanel } from '../../../lib/lawyers';
 
 const AllLawyers = () => {
-  const data = useLoaderData();
+  const data = useLawyerPanel(useLoaderData() ?? []);
 
   return (
     <div className="shell space-y-10 py-10 sm:py-14">

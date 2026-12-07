@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useLoaderData, useParams } from 'react-router';
 import BookingForm from '../Booking/BookingForm';
+import { useLawyerPanel } from '../../lib/lawyers';
 import placeholder from '../../assets/lawyer.png';
 
 const BackLink = () => (
@@ -18,7 +19,7 @@ const BackLink = () => (
 
 const Details = () => {
   const { id } = useParams();
-  const data = useLoaderData() ?? [];
+  const data = useLawyerPanel(useLoaderData() ?? []);
   const lawId = Number(id);
   const lawyer = data.find((item) => item.layerId === lawId);
   const [src, setSrc] = useState(lawyer?.image || placeholder);

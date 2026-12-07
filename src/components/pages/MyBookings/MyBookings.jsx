@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useLoaderData } from 'react-router';
 import { cancelBooking, useBookings } from '../../../lib/bookings';
 import { downloadReceipt } from '../../../lib/receipt';
+import { useLawyerPanel } from '../../../lib/lawyers';
 import placeholder from '../../../assets/lawyer.png';
 
 const prettyDate = (iso) => {
@@ -107,7 +108,7 @@ const BookingRow = ({ booking, lawyer }) => {
 
 const MyBookings = () => {
   const bookings = useBookings();
-  const lawyers = useLoaderData() ?? [];
+  const lawyers = useLawyerPanel(useLoaderData() ?? []);
 
   const findLawyer = (id) => lawyers.find((item) => item.layerId === id);
 

@@ -5,6 +5,7 @@ const links = [
   { to: '/', label: 'Home' },
   { to: '/lawyers', label: 'Find a lawyer' },
   { to: '/lawyers', label: 'Book a consultation' },
+  { to: '/admin/login', label: 'Admin' },
 ];
 
 const Footer = () => {

@@ -1,8 +1,9 @@
 import { Link, useLoaderData } from 'react-router';
 import BookingForm from '../../Booking/BookingForm';
+import { useLawyerPanel } from '../../../lib/lawyers';
 
 const BookConsultation = () => {
-  const lawyers = useLoaderData() ?? [];
+  const lawyers = useLawyerPanel(useLoaderData() ?? []);
 
   return (
     <div className="shell space-y-8 py-10 sm:py-14">

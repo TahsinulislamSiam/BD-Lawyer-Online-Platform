@@ -1,6 +1,7 @@
 import { Link, useLoaderData } from 'react-router';
 import Banner from '../../Banner/Banner';
 import Lawyers from '../Lawyers/Lawyers';
+import { useLawyerPanel } from '../../../lib/lawyers';
 
 const steps = [
   {
@@ -18,7 +19,7 @@ const steps = [
 ];
 
 const Home = () => {
-  const data = useLoaderData();
+  const data = useLawyerPanel(useLoaderData() ?? []);
 
   return (
     <div className="shell space-y-16 py-6 sm:space-y-20 sm:py-8">
