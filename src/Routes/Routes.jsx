@@ -4,6 +4,8 @@ import Home from '../components/pages/Home/Home';
 import AllLawyers from '../components/pages/AllLawyers/AllLawyers';
 import ErrorPage from '../components/pages/ErrorPage';
 import Details from '../components/details/Details';
+import BookConsultation from '../components/pages/BookConsultation/BookConsultation';
+import MyBookings from '../components/pages/MyBookings/MyBookings';
 
 const lawyersLoader = async () => {
   const res = await fetch('/lawyerData.json');
@@ -26,6 +28,16 @@ export const router = createBrowserRouter([
         path: 'lawyers',
         loader: lawyersLoader,
         Component: AllLawyers,
+      },
+      {
+        path: 'appointment',
+        loader: lawyersLoader,
+        Component: BookConsultation,
+      },
+      {
+        path: 'bookings',
+        loader: lawyersLoader,
+        Component: MyBookings,
       },
       {
         path: 'lawyerDetails/:id',

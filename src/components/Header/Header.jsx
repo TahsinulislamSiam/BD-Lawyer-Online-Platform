@@ -5,6 +5,7 @@ import logo from '../../assets/logo.png';
 const navLinks = [
   { to: '/', label: 'Home', end: true },
   { to: '/lawyers', label: 'Find a lawyer' },
+  { to: '/bookings', label: 'My bookings' },
 ];
 
 const Header = () => {
@@ -62,7 +63,7 @@ const Header = () => {
 
         {/* actions */}
         <div className="flex items-center gap-2">
-          <Link to="/lawyers" className="btn btn-primary hidden sm:inline-flex">
+          <Link to="/appointment" className="btn btn-primary hidden sm:inline-flex">
             Book a consultation
           </Link>
 
@@ -121,7 +122,7 @@ const Header = () => {
           >
             How it works
           </Link>
-          <Link to="/lawyers" className="btn btn-primary mt-2 sm:hidden">
+          <Link to="/appointment" className="btn btn-primary mt-2 sm:hidden">
             Book a consultation
           </Link>
         </nav>

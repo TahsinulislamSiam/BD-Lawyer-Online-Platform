@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useLoaderData, useParams } from 'react-router';
-import Appointment from '../AppoinmentPage/AppoinmentPage';
+import BookingForm from '../Booking/BookingForm';
 import placeholder from '../../assets/lawyer.png';
 
 const BackLink = () => (
@@ -103,7 +103,7 @@ const Details = () => {
             </ul>
           </div>
 
-          <Appointment lawyer={lawyer} />
+          <BookingForm lawyer={lawyer} />
         </div>
       </div>
     </div>

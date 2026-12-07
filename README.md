@@ -14,6 +14,8 @@ A small React app for browsing verified lawyers in Bangladesh and booking a cons
 | --- | --- |
 | `/` | Hero, featured lawyers (6 + "show all"), how it works, CTA |
 | `/lawyers` | Full panel of 12 lawyers |
+| `/appointment` | Booking page — pick a lawyer, date and time |
+| `/bookings` | Bookings saved in this browser (cancel, open profile) |
 | `/lawyerDetails/:id` | Profile, credentials, fee and the booking form |
 | `*` | Friendly 404 |
 
@@ -45,9 +47,29 @@ npm run lint     # eslint
 
 Images that fail to load fall back to `src/assets/lawyer.png`.
 
+## Bookings
+
+A booking is a two-step flow:
+
+1. **Details** — lawyer, name, phone, **NID** (10/13/17 digits), address, date, time slot.
+2. **Payment** — a **25% advance** of the consultation fee, paid through a **demo** gateway
+   (bKash, Rocket, debit/credit card or Visa). Nothing is charged and no card data is stored;
+   the screen just generates a fake `TXN-XXXXXX` reference.
+3. Confirmation shows the reference, advance paid, balance due at the meeting and the method.
+
+`src/lib/bookings.js` is a tiny store on top of `localStorage` (`lawbd:bookings`):
+
+- `createBooking()` returns a record with a reference like `LB-AB12CD`
+- `isSlotTaken(lawyerId, date, time)` blocks double-booking the same slot
+- `cancelBooking(id)` removes one
+- `useBookings()` re-renders any component when bookings change
+
+The shared form lives in `src/components/Booking/BookingForm.jsx` and is used by both
+`/appointment` (with a lawyer picker) and the profile page (lawyer fixed).
+
 ## Notes
 
-- Bookings are handled in the browser only — the form validates and shows a confirmation
-  summary; nothing is sent to a server yet.
+- Everything is client-side: bookings are stored in the visitor's browser only, so there is
+  no shared availability between devices and nothing is sent to a server yet.
 - The theme lives in `src/index.css` (`@theme` tokens + `.btn`, `.chip`, `.field`, `.card`
   component classes).
