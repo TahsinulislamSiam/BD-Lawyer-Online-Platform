@@ -1,34 +1,65 @@
-import React, { Suspense, useState } from 'react';
+import { useState } from 'react';
 import Lawyer from '../Laywer/Lawyer';
 
-const Lawyers = ({ data }) => {
-  const [showAll, setShowAll] = useState(false);
-
-  const visibleLawyers = showAll ? data : data.slice(0, 6);
+const Lawyers = ({ data = [], initialCount = 6, heading = true }) => {
+  const [expanded, setExpanded] = useState(initialCount >= data.length);
+  const canToggle = data.length > initialCount;
+  const visible = expanded ? data : data.slice(0, initialCount);
 
   return (
-    <div className="w-full">
-      <h1 className="text-3xl text-center font-semibold my-6">
-        Our Best Lawyers
-      </h1>
-
-      <Suspense fallback={<span>Loading....</span>}>
-        <div className="grid grid-cols-1  lg:grid-cols-3 gap-2 justify-items-center">
-          {visibleLawyers.map((singleLawyer) => (
-            <Lawyer key={singleLawyer.layerId} singleLawyer={singleLawyer} />
-          ))}
+    <section aria-labelledby="lawyers-heading">
+      {heading && (
+        <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[0.68rem] font-semibold uppercase tracking-[0.2em] text-gold-400">
+              Our panel
+            </p>
+            <h2 id="lawyers-heading" className="mt-2 text-2xl font-semibold sm:text-3xl">
+              Our best lawyers
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-relaxed text-muted">
+            Every advocate on the panel is licence-checked and rated by past clients. Compare and
+            pick the one who fits your case.
+          </p>
         </div>
-      </Suspense>
+      )}
 
-      <div className="flex justify-center mt-8">
-        <button
-          onClick={() => setShowAll(!showAll)}
-          className="bg-blue-600 text-white px-6 py-2 rounded-full hover:bg-blue-700 transition-all"
-        >
-          {showAll ? 'Show Less' : 'Show More'}
-        </button>
-      </div>
-    </div>
+      <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        {visible.map((singleLawyer) => (
+          <li key={singleLawyer.layerId} className="h-full">
+            <Lawyer singleLawyer={singleLawyer} />
+          </li>
+        ))}
+      </ul>
+
+      {canToggle && (
+        <div className="mt-10 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setExpanded((v) => !v)}
+            className="btn btn-outline"
+            aria-expanded={expanded}
+          >
+            {expanded ? 'Show fewer lawyers' : `Show all ${data.length} lawyers`}
+            <svg
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+              className={`transition-transform duration-300 ${expanded ? 'rotate-180' : ''}`}
+            >
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      )}
+    </section>
   );
 };
 

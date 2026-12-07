@@ -1,49 +1,60 @@
-import React, { useState } from 'react';
-import { data, Link } from 'react-router';
+import { useState } from 'react';
+import { Link } from 'react-router';
+import placeholder from '../../../assets/lawyer.png';
 
 const Lawyer = ({ singleLawyer }) => {
-  const { image, experience, name, specially, law,layerId } = singleLawyer;
-
-
- 
+  const { image, experience, name, specially, law, layerId, consultationFee } = singleLawyer;
+  const [src, setSrc] = useState(image || placeholder);
 
   return (
-    <div className=" flex justify-center">
-      <div className="flex items-start gap-3 p-5 bg-white rounded-2xl shadow-md border border-gray-200 w-full max-w-md transition-all">
-        
-        
+    <article className="card group flex h-full flex-col overflow-hidden transition-colors duration-300 hover:border-gold-500/40">
+      <div className="relative aspect-4/3 overflow-hidden bg-ink-800">
         <img
-          src={image}
-          alt="Lawyer"
-          className="w-28 h-28 object-cover rounded-xl"
+          src={src}
+          alt={`Portrait of ${name}`}
+          loading="lazy"
+          decoding="async"
+          onError={() => setSrc(placeholder)}
+          className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
         />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink-900 to-transparent" />
+        <span className="chip chip-mint absolute left-3 top-3">Available</span>
+      </div>
 
-        
-        <div className="flex-1 text-left">
-        
-          <div className="flex flex-wrap justify-start gap-2 mb-2">
-            <span className="bg-green-100 text-green-700 text-sm font-medium px-3 py-1 rounded-full">
-              Available
-            </span>
-            <span className="bg-blue-100 text-blue-700 text-sm font-medium px-3 py-1 rounded-full">
-              {experience}
-            </span>
+      <div className="flex flex-1 flex-col gap-3 p-5">
+        <div>
+          <h3 className="font-display text-lg font-semibold leading-snug text-paper">{name}</h3>
+          <p className="mt-0.5 text-sm text-gold-300">{specially}</p>
+        </div>
+
+        <div className="flex flex-wrap gap-2">
+          <span className="chip chip-gold">{experience}</span>
+          <span className="chip border-black/12 text-muted">Licence {law}</span>
+        </div>
+
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-black/8 pt-4">
+          <div>
+            <p className="text-[0.62rem] font-semibold uppercase tracking-[0.18em] text-muted">
+              Consultation
+            </p>
+            <p className="font-display text-lg font-semibold text-paper">
+              BDT {(consultationFee ?? 0).toLocaleString('en-US')}
+            </p>
           </div>
-
-          
-          <h2 className="text-xl font-semibold text-gray-900">{name}</h2>
-          <p className="text-gray-500 text-base">{specially}</p>
-
-          
-          <p className="text-gray-600 text-base mt-1">®{law}</p>
-
-        <Link to={`/lawyerDetails/${layerId}`}><button className="mt-3 px-5 border border-blue-500 text-blue-600 font-medium py-2 rounded-full hover:bg-blue-50 hover:cursor-pointer transition-all">
-            View Details
-          </button></Link>
-          
+          <Link
+            to={`/lawyerDetails/${layerId}`}
+            className="btn btn-outline px-4 py-2 text-[0.82rem]"
+            aria-label={`View profile of ${name}`}
+          >
+            View profile
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M13 6l6 6-6 6" />
+            </svg>
+          </Link>
         </div>
       </div>
-    </div>
+    </article>
   );
 };
 

@@ -1,16 +1,53 @@
-# React + Vite
+# Law.BD — BD Lawyers Online Platform
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A small React app for browsing verified lawyers in Bangladesh and booking a consultation.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19 + Vite 7
+- Tailwind CSS v4 (`@tailwindcss/vite`, design tokens in `src/index.css`)
+- React Router 7 data router (loaders)
 
-## React Compiler
+## Pages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Route | Page |
+| --- | --- |
+| `/` | Hero, featured lawyers (6 + "show all"), how it works, CTA |
+| `/lawyers` | Full panel of 12 lawyers |
+| `/lawyerDetails/:id` | Profile, credentials, fee and the booking form |
+| `*` | Friendly 404 |
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm run dev      # dev server
+npm run build    # production build
+npm run preview  # preview the build
+npm run lint     # eslint
+```
+
+## Data
+
+`public/lawyerData.json` holds the panel. Shape:
+
+```json
+{
+  "layerId": 1,
+  "image": "https://…/lawyer.png",
+  "name": "Adv. Tahsinul Islam",
+  "specially": "Criminal Law",
+  "experience": "10 years",
+  "law": "BD-CR-10234",
+  "consultationFee": 10000,
+  "Details": "Short biography…"
+}
+```
+
+Images that fail to load fall back to `src/assets/lawyer.png`.
+
+## Notes
+
+- Bookings are handled in the browser only — the form validates and shows a confirmation
+  summary; nothing is sent to a server yet.
+- The theme lives in `src/index.css` (`@theme` tokens + `.btn`, `.chip`, `.field`, `.card`
+  component classes).
